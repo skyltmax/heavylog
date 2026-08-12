@@ -13,5 +13,10 @@
     "source=bundle,target=/usr/local/bundle,type=volume",
     "source=rubylsp,target=${containerWorkspaceFolder}/.ruby-lsp,type=volume"
   ],
+  "customizations": {
+    "coder": {
+      "autoStart": true
+    }
+  },
   "onCreateCommand": ".devcontainer/boot.sh"
 }

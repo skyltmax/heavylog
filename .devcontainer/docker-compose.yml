@@ -1,6 +1,6 @@
 services:
   app:
-    image: harbor.signmax.cloud/public/devcontainer:rails-3.4.5-14
+    image: harbor.signmax.cloud/public/devcontainer:rails-4.0.6-30
     volumes:
       - ..:/workspaces/heavylog:cached
     shm_size: "1gb"
