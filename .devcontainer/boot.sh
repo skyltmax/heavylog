@@ -2,33 +2,10 @@
 
 set -eo pipefail
 
-function bootcmd() {
-  printf "\n"
-  toilet -f term -t -F border:metal "$1"
-  printf "+ $2\n"
-}
-
 MARKER_FILE=".devcontainer/.bootdone"
 
 if [ -f "${MARKER_FILE}" ]; then
   source "${MARKER_FILE}"
-fi
-
-# Per-user shared volume (skyltmax-dc template), reachable at the same path as on the host.
-if [ -d "/home/$HOSTLOGNAME/shared" ]; then
-  ln -sfn "/home/$HOSTLOGNAME/shared" /home/vscode/shared
-fi
-
-if [ -d "/home/$HOSTLOGNAME/.config" ]; then
-  sudo chown -R vscode:vscode /home/$HOSTLOGNAME/.config
-fi
-
-# Commit signing config written by the Coder template on the workspace host (home.sh in
-# skyltmax/infra); the key path inside it resolves in-container through the host-home bind.
-# Inert when absent — git skips missing [include] paths (the dotfiles .gitconfig carries the include).
-if [ -f "/home/$HOSTLOGNAME/.config/git/coder-signing" ]; then
-  mkdir -p /home/vscode/.config/git
-  cp "/home/$HOSTLOGNAME/.config/git/coder-signing" /home/vscode/.config/git/coder-signing
 fi
 
 sudo chown -R vscode:vscode .ruby-lsp
@@ -44,12 +21,6 @@ if [ "${GEMS_ALREADY_RESET_1}" != "true" ]; then
   GEMS_ALREADY_RESET_1="true"
 fi
 
-if [ "${BUNDLE_ALREADY_INSTALLED_2}" != "true" ]; then
-  bootcmd "Installing gems" "bundle install"
-  bundle install
-  BUNDLE_ALREADY_INSTALLED_2="true"
-fi
-
 if [ "${CHANGELOG_DISPLAYED_7}" != "true" ]; then
   if [ -f "/var/lib/smdevc/changelog" ]; then
     printf "\n"
@@ -62,7 +33,6 @@ fi
 
 echo -e "\
   GEMS_ALREADY_RESET_1=${GEMS_ALREADY_RESET_1}\n\
-  BUNDLE_ALREADY_INSTALLED_2=${BUNDLE_ALREADY_INSTALLED_2}\n\
   CHANGELOG_DISPLAYED_7=${CHANGELOG_DISPLAYED_7}" > "${MARKER_FILE}"
 
 printf "\n\n\e[38;2;252;163;17m"
